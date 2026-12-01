@@ -20,7 +20,7 @@ import java.util.List;
 
 /**
  * Carga un asegurado y una poliza vigente de ejemplo cuando la aplicacion corre en AWS Lambda
- * (perfil "aws") y la base esta vacia. Asi el endpoint GET /api/v1/polizas/vigencia?patente=ABCD12
+ * (perfil "aws") y la base esta vacia. Asi el endpoint GET /api/v2/polizas/vigencia?patente=ABCD12
  * responde con datos reales desde el primer despliegue (tanto con H2 en memoria como con RDS).
  */
 @Component

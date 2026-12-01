@@ -48,7 +48,7 @@ docker run -d --name mysql-polizas -p 3309:3306 -e MYSQL_ROOT_PASSWORD=root -e M
 java -jar target/ms-poliza-0.0.1-SNAPSHOT.jar
 ```
 
-- API: http://localhost:8084/api/v1/polizas
+- API: http://localhost:8084/api/v2/polizas
 - Swagger UI: http://localhost:8084/swagger-ui.html
 - Health: http://localhost:8084/actuator/health
 
@@ -70,21 +70,21 @@ La imagen no incluye credenciales: se entregan en tiempo de ejecución.
 
 ### Sistema completo con Docker Compose y Docker Swarm
 
-Los archivos para levantar los 4 microservicios, sus bases de datos y el API Gateway nginx, y para desplegarlos en un clúster **Docker Swarm** (inicializar el clúster, unir nodos manager y worker, desplegar, escalar y prueba de carga), están en el repositorio **ms-talleres**, carpeta [`swarm/`](https://github.com/SiniestroFacil6/ms-talleres/tree/main/swarm). Allí, ms-polizas corre con 2 réplicas y se accede por el gateway en `http://localhost:8000/api/v1/polizas` y `/api/v1/asegurados`.
+Los archivos para levantar los 4 microservicios, sus bases de datos y el API Gateway nginx, y para desplegarlos en un clúster **Docker Swarm** (inicializar el clúster, unir nodos manager y worker, desplegar, escalar y prueba de carga), están en el repositorio **ms-talleres**, carpeta [`swarm/`](https://github.com/SiniestroFacil6/ms-talleres/tree/main/swarm). Allí, ms-polizas corre con 2 réplicas y se accede por el gateway en `http://localhost:8000/api/v2/polizas` y `/api/v2/asegurados`.
 
 ## Endpoints principales
 
 | Método | Ruta | Descripción |
 |---|---|---|
-| `POST` | `/api/v1/asegurados` | Registra un asegurado (valida el RUT con módulo 11) |
-| `GET` | `/api/v1/asegurados` | Lista asegurados |
-| `GET` | `/api/v1/asegurados/rut/{rut}` | Busca un asegurado por RUT |
-| `GET` | `/api/v1/asegurados/{id}/polizas` | Pólizas de un asegurado |
-| `POST` | `/api/v1/polizas` | Emite una póliza con sus coberturas |
-| `GET` | `/api/v1/polizas?estado=&patente=` | Lista pólizas (ACTIVA, SUSPENDIDA, VENCIDA) |
-| `GET` | `/api/v1/polizas/vigencia?patente=&fecha=` | Indica si el vehículo tiene póliza vigente en una fecha |
-| `GET` | `/api/v1/polizas/{id}/coberturas` | Coberturas de una póliza |
-| `PATCH` | `/api/v1/polizas/{id}/estado` | Suspende o reactiva una póliza |
+| `POST` | `/api/v2/asegurados` | Registra un asegurado (valida el RUT con módulo 11) |
+| `GET` | `/api/v2/asegurados` | Lista asegurados |
+| `GET` | `/api/v2/asegurados/rut/{rut}` | Busca un asegurado por RUT |
+| `GET` | `/api/v2/asegurados/{id}/polizas` | Pólizas de un asegurado |
+| `POST` | `/api/v2/polizas` | Emite una póliza con sus coberturas |
+| `GET` | `/api/v2/polizas?estado=&patente=` | Lista pólizas (ACTIVA, SUSPENDIDA, VENCIDA) |
+| `GET` | `/api/v2/polizas/vigencia?patente=&fecha=` | Indica si el vehículo tiene póliza vigente en una fecha |
+| `GET` | `/api/v2/polizas/{id}/coberturas` | Coberturas de una póliza |
+| `PATCH` | `/api/v2/polizas/{id}/estado` | Suspende o reactiva una póliza |
 
 ## Pruebas
 
@@ -127,9 +127,9 @@ La URL aparece en el resumen del pipeline (etapa 3) y tiene la forma `https://<i
 API=https://<id>.execute-api.us-east-1.amazonaws.com/dev
 KEY=<valor del secret POLIZAS_API_KEY>
 
-curl -i $API/api/v1/polizas                                       # 403 Forbidden: API Gateway bloquea sin API key
-curl -H "x-api-key: $KEY" $API/api/v1/polizas                     # 200 con la póliza de ejemplo
-curl -H "x-api-key: $KEY" "$API/api/v1/polizas/vigencia?patente=ABCD12"   # "vigente": true
+curl -i $API/api/v2/polizas                                       # 403 Forbidden: API Gateway bloquea sin API key
+curl -H "x-api-key: $KEY" $API/api/v2/polizas                     # 200 con la póliza de ejemplo
+curl -H "x-api-key: $KEY" "$API/api/v2/polizas/vigencia?patente=ABCD12"   # "vigente": true
 
 aws logs tail /aws/lambda/ms-polizas-dev-api --since 10m          # logs de la función
 ```
