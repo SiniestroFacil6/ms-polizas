@@ -95,14 +95,37 @@ public class AseguradoServiceImpl implements AseguradoService {
         aseguradoRepository.delete(asegurado);
     }
 
-    /** Valida el RUT con el formato de ms-usuarios (12345678-K) y devuelve el dígito verificador en mayúscula. */
+    /**
+     * Valida el RUT con el formato de ms-usuarios (12345678-K) y su dígito verificador con
+     * el algoritmo módulo 11. Devuelve el dígito verificador en mayúscula.
+     */
     private String validarRut(AseguradoRequest request) {
         String dv = request.digitoVerificador().toUpperCase();
-        if (!(request.rut() + "-" + dv).matches("\\d{7,8}-[0-9Kk]")) {
+        if (!(request.rut() + "-" + dv).matches("\\d{7,8}-[0-9K]")) {
             throw new ResponseStatusException(HttpStatus.UNPROCESSABLE_CONTENT,
                     "El formato del RUT no es válido");
         }
+        if (!calcularDigitoVerificador(request.rut()).equals(dv)) {
+            throw new ResponseStatusException(HttpStatus.UNPROCESSABLE_CONTENT,
+                    "El dígito verificador no corresponde al RUT " + request.rut());
+        }
         return dv;
+    }
+
+    /** Algoritmo módulo 11: multiplica los dígitos (de derecha a izquierda) por la serie 2..7. */
+    private static String calcularDigitoVerificador(int rut) {
+        int suma = 0;
+        int multiplicador = 2;
+        for (int numero = rut; numero > 0; numero /= 10) {
+            suma += (numero % 10) * multiplicador;
+            multiplicador = multiplicador == 7 ? 2 : multiplicador + 1;
+        }
+        int resultado = 11 - (suma % 11);
+        return switch (resultado) {
+            case 11 -> "0";
+            case 10 -> "K";
+            default -> String.valueOf(resultado);
+        };
     }
 
     private Asegurado buscar(Long id) {

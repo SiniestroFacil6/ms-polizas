@@ -31,3 +31,7 @@ build/
 
 ### VS Code ###
 .vscode/
+
+### Serverless Framework ###
+.serverless/
+node_modules/
