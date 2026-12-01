@@ -22,7 +22,7 @@ import java.net.URI;
 import java.util.List;
 
 @RestController
-@RequestMapping("/api/v1/asegurados")
+@RequestMapping("/api/v2/asegurados")
 @Tag(name = "Asegurados", description = "Titulares de las pólizas")
 public class AseguradoController {
 

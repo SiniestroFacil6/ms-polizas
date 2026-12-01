@@ -29,7 +29,7 @@ import java.time.LocalDate;
 import java.util.List;
 
 @RestController
-@RequestMapping("/api/v1/polizas")
+@RequestMapping("/api/v2/polizas")
 @Tag(name = "Pólizas", description = "Registro de pólizas, coberturas y verificación de vigencia")
 public class PolizaController {
 
